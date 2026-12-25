@@ -3,190 +3,318 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>План соцсетей Sindikat</title>
+<title>Система соцсетей Sindikat</title>
+<meta name="claude:search" content="Система, по которой Sindikat стабильно выпускает ролики. Шесть вкладок на белом фоне: источники, отбор, конвейер, официальные аккаунты, ферма аккаунтов, база. В базе строки добавляют и правят прямо на странице.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:#111;font:14px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1480px;margin:auto;padding:clamp(18px,2.4vw,32px) clamp(16px,2.4vw,32px) 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);align-items:start}
-@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);row-gap:48px}}
-@media(min-width:961px){section{display:grid;grid-row:span 6;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0;align-items:start}}
-h2{font-size:clamp(19px,2vw,24px);line-height:1.15;font-weight:800;margin:0 0 14px}
-h3{font-size:17px;line-height:1.2;font-weight:800;margin:22px 0 8px}
-.pro{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
-.pro img{border-radius:50%;width:72px;height:72px;display:block}
-.pro b{font-size:15px}
-.pro p{margin:0}
-.pre{white-space:pre-line}
-.pro a{color:#00566b;font-weight:700}
-.sm{color:#555;margin-top:6px!important}
-.gen{margin:0;border-top:1px solid #cfd3d6}
-.gen div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 12px;padding:7px 0;border-bottom:1px solid #cfd3d6}
-.gen dt{font-weight:800}
-.gen dd{margin:0}
-.gen span{color:#555}
-table{width:100%;border-collapse:collapse;table-layout:auto}
-th,td{border:1px solid #cfd3d6;padding:7px 8px;text-align:left;vertical-align:top}
-th{background:#54eaff;color:#0b0b0c;font-weight:800;border-color:#54eaff}
-td:first-child,td:nth-child(3){font-weight:700}
-td:first-child{white-space:nowrap}
-@media(max-width:1240px) and (min-width:961px){main{column-gap:16px}table{font-size:12.5px}th,td{padding:6px 5px}}
-@media(max-width:560px){colgroup,thead{display:none}table,tbody{display:block}tr{display:block;border:1px solid #cfd3d6;margin-bottom:12px;padding:10px}td{display:block;border:0;padding:0 0 7px}td:last-child{padding:0}td::before{content:attr(data-l);display:block;color:#555;font-size:12px;font-weight:600}}
+body{margin:0;background:#fff;color:#111;font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header,nav,.p{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+header{display:flex;gap:16px;align-items:center;padding-top:28px;padding-bottom:18px}
+header img{flex:none;width:60px;height:60px;border-radius:50%}
+h1{font-size:clamp(25px,3.4vw,38px);line-height:1.1;font-weight:800;margin:0}
+header p{margin:4px 0 0;color:#444}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+nav button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;background:#fff;color:#111;border:1px solid #cfd3d6;border-radius:8px;cursor:pointer}
+nav button:hover{border-color:#111}
+nav button[aria-selected=true]{background:#54eaff;border-color:#54eaff}
+button:focus-visible,a:focus-visible{outline:2px solid #00566b;outline-offset:2px}
+.p{padding-top:22px;padding-bottom:64px}
 [hidden]{display:none!important}
-.tabs{max-width:1480px;margin:auto;padding:clamp(14px,2vw,24px) clamp(16px,2.4vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font:inherit;font-size:15px;font-weight:700;color:#111;background:#fff;border:1px solid #cfd3d6;border-radius:8px;padding:10px 16px;cursor:pointer}
-.tabs button:hover{border-color:#111}
-.tabs button[aria-selected=true]{background:#54eaff;border-color:#54eaff}
-.tabs button:focus-visible{outline:2px solid #00566b;outline-offset:2px}
-.farm{max-width:1480px;margin:auto;padding:clamp(18px,2.4vw,32px) clamp(16px,2.4vw,32px) 40px;font-size:15px}
-.farm p{margin:0 0 16px;max-width:75ch}
-.farm td:nth-child(3){font-weight:400}
-.farm td:first-child{white-space:normal}
-.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(20px,3vw,44px);align-items:start}
-.ideas h4{font-size:16px;font-weight:800;margin:0 0 8px}
-.farm .ideas .gen div{grid-template-columns:58px minmax(0,1fr)}
-.farm .ideas .rub div{grid-template-columns:minmax(0,1fr)}
-@media(max-width:800px){.ideas{grid-template-columns:minmax(0,1fr)}}
-.farm a{color:#00566b;font-weight:700}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.15;font-weight:800;margin:0 0 6px}
+h3{font-size:19px;line-height:1.25;font-weight:800;margin:36px 0 10px}
+h4{font-size:17px;font-weight:800;margin:28px 0 8px}h5{font-size:15px;font-weight:700;margin:0 0 6px}.g{display:grid;gap:20px}.b{font-size:14px}.b th:nth-child(1){width:35%}.b th:nth-child(2){width:21%}
+p{margin:0 0 12px;max-width:75ch}
+.n{color:#444;font-size:15px;margin:10px 0 0}
+a{color:#00566b;font-weight:700}
+.f{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.f li{background:#e3fbff;border-radius:8px;padding:14px 26px 14px 14px;position:relative;font-size:14px;line-height:1.4}
+.f li b{display:block;font-size:16px;margin-bottom:3px}
+.f li:not(:last-child)::after{content:"→";position:absolute;right:7px;top:11px;font-weight:800;font-size:17px}
+.f li:last-child{background:#54eaff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid #cfd3d6;padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#54eaff;border-color:#54eaff;font-weight:800}
+td:first-child{font-weight:700}
+.y,.x{display:inline-block;white-space:nowrap;border-radius:6px;padding:1px 8px;font-weight:700}
+.y{background:#c9f5d6}.x{background:#ffd9d4}
+ul.l{margin:0;padding-left:20px;max-width:80ch}ul.l li{margin-bottom:6px}ul.l+table,table+ul.l,.n+ul.l{margin-top:12px}[data-t=ts] td:nth-child(3){white-space:nowrap}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#f1f3f4;padding:2px 6px;border-radius:4px}
+@media(min-width:900px){.g{grid-template-columns:1fr 1fr;align-items:start}.b{table-layout:fixed}.b td:first-child{white-space:normal;overflow-wrap:anywhere}td:first-child{white-space:nowrap}}
+@media(max-width:700px){.f{grid-template-columns:minmax(0,1fr)}.f li:not(:last-child)::after{content:"↓"}
+thead{display:none}table,tbody{display:block}tr{display:block;border:1px solid #cfd3d6;border-radius:8px;margin-bottom:12px;padding:12px}td{display:block;border:0;padding:0 0 8px}td:last-child{padding:0}td::before{content:attr(data-l);display:block;color:#555;font-size:13px;font-weight:600}}
+.bt{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid #cfd3d6;border-radius:8px;background:#fff;color:#111;cursor:pointer}.bt:hover{border-color:#111}.bt.m{background:#54eaff;border-color:#54eaff}.bt:disabled{background:#e6e9eb;border-color:#e6e9eb;color:#555;cursor:default}
+#live{margin-top:12px}#live textarea,#live input{display:block;width:100%;font:inherit;color:#111;background:#fff;border:1px solid transparent;border-radius:6px;padding:7px 8px;min-height:40px;resize:none;overflow:hidden}#live input{font-weight:400;font-size:14px;text-overflow:ellipsis}#live td{padding:5px}#live textarea:hover,#live input:hover{border-color:#cfd3d6}#live textarea:focus,#live input:focus{outline:2px solid #54eaff;border-color:#00566b}#live .vw{display:flex;align-items:center;gap:4px;padding-left:9px}#live .vw span{font-size:13px;color:#555}#live .vw input{flex:1;min-width:0;padding:7px 4px}#live .net{display:none}#live[data-net=ig] .ig,#live[data-net=yt] .yt,#live[data-net=tt] .tt{display:block}#live .vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#live .vs input{border-color:#cfd3d6}.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.sw{display:flex;border:1px solid #cfd3d6;border-radius:8px;padding:3px;margin:0;gap:3px}.sw legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sw label{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 18px;border-radius:6px;font-weight:700;font-size:15px;cursor:pointer}.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw label:hover{background:#e3fbff}.sw label:has(:checked){background:#54eaff}.sw label:has(:focus-visible){outline:2px solid #00566b}#live .vs span{padding-left:2px;display:block;font-size:13px;color:#555;font-weight:400}#live ::placeholder{color:#6b7176;font-weight:400}#live a{display:inline-block;padding:4px 8px;font-size:14px}
+@media(min-width:900px){#live{table-layout:fixed}#live th:nth-child(1){width:20%}#live th:nth-child(2){width:100px}#live th:nth-child(4){width:29%}#live th:last-child{width:104px}}
+@media(max-width:700px){#live textarea,#live input{border-color:#cfd3d6;font-size:16px}#live td{padding:0 0 10px}#live td:last-child::before{display:none}#live tbody{border:1px solid #cfd3d6;border-radius:8px;margin-bottom:12px;padding:12px}#live tr{border:0;margin:0;padding:0}.sw{width:100%}.sw label{flex:1;padding:0 6px}}
+@media(max-width:899px){#live,#live tbody{display:block}#live thead{display:none}#live tbody{border:1px solid #cfd3d6;border-radius:8px;margin-bottom:12px;padding:12px}#live tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 16px;border:0;margin:0;padding:0}#live td{display:block;border:0;padding:0}#live td::before{content:attr(data-l);display:block;color:#555;font-size:13px;font-weight:600}#live td:last-child::before{display:none}#live textarea,#live input:not([type=checkbox]){border-color:#cfd3d6}}
 </style>
 </head>
 <body>
-<div class="tabs" role="tablist" aria-label="Разделы стенда">
-<button role="tab" id="t-of" aria-controls="of" aria-selected="true">Официальные аккаунты</button>
-<button role="tab" id="t-farm" aria-controls="farm" aria-selected="false" tabindex="-1">Ферма аккаунтов</button>
-</div>
-<main id="of" role="tabpanel" aria-labelledby="t-of">
-<section>
-<h2>Instagram, YouTube, TikTok</h2>
-<div class="pro"><img src="data:image/png;base64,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" width="72" height="72" alt="Аватар Sindikat"><div>
-<p>@sindikat.ai</p>
-<p><b>Sindikat / 170+ нейросетей по одной подписке</b></p>
-<p class="pre">⚡️Создавай фото, видео, музыку и тексты
-🚀Seedance 2.6, Nano Banana 3, Kling 4.5, Suno
-🏆Топ-модели в одном месте
-👇Используй бесплатные генерации</p>
-<p><a href="https://sindikat.ai/">sindikat.ai</a></p>
-<p class="sm">Для TikTok, до 80 знаков: ⚡️Фото, видео, музыка и тексты 🏆170+ нейросетей 👇Попробуй бесплатно</p>
-</div></div>
-<h3>Жанры</h3>
-<dl class="gen">
-<div><dt>Вау-эффект</dt><dd>Ролики, на которых останавливаются в ленте: обычное становится невероятным. <span>(Например: обычный двор превращается в сцену из фильма; один человек в пяти эпохах)</span></dd></div>
-<div><dt>Обучалка</dt><dd>Коротко показываем, как получить хороший результат. <span>(Например: три ошибки, из-за которых плывёт лицо; какое селфи подойдёт; как сделать реалистичный кадр)</span></dd></div>
-<div><dt>Сравнения</dt><dd>Ставим два варианта рядом, зритель угадывает и спорит. <span>(Например: настоящее видео или нейросеть; дешёвая модель против дорогой)</span></dd></div>
-<div><dt>Польза</dt><dd>Готовые решения для работы и своего дела. <span>(Например: ролик для кофейни за вечер; песня для рекламы своего магазина)</span></dd></div>
-<div><dt>Тренды</dt><dd>Повторяем ролики, которые сейчас набирают просмотры, со своими героями. <span>(Например: бабушка везёт папу на санях без тормозов; приставка летит в окно; танец на морозе всей семьёй)</span></dd></div>
-<div><dt>Юмор</dt><dd>Нелепый герой в очень знакомой ситуации: смешно, и хочется переслать. <span>(Например: кошки на лавке обсуждают бабушек; динозавр в очереди в поликлинике: «мне только спросить»)</span></dd></div>
-</dl>
-<h3>Контент-план</h3>
-<table><colgroup><col style="width:9%"><col style="width:14%"><col style="width:20%"><col style="width:30%"><col></colgroup>
-<thead><tr><th>День</th><th>Жанр</th><th>Ролик</th><th>О чём ролик</th><th>Для чего нужен</th></tr></thead><tbody id="vid"></tbody></table>
+<header><img src="data:image/png;base64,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
+" alt="Логотип Sindikat"><div><h1>Система соцсетей Sindikat</h1><p>Как находим идеи, отбираем их, делаем ролики и понимаем, что сработало</p></div></header>
+<nav role="tablist" aria-label="Разделы">
+<button role="tab" id="t1" aria-controls="istochniki">1. Источники</button>
+<button role="tab" id="t2" aria-controls="otbor">2. Отбор</button>
+<button role="tab" id="t3" aria-controls="konveyer">3. Конвейер</button>
+<button role="tab" id="t4" aria-controls="oficialnye">4. Официальные аккаунты</button>
+<button role="tab" id="t5" aria-controls="ferma">5. Ферма</button>
+<button role="tab" id="t6" aria-controls="baza">6. База</button>
+</nav>
+<main>
+<section class="p" id="istochniki" role="tabpanel" aria-labelledby="t1">
+<h2>Источники</h2><p>С нуля не придумываем. Каждая идея начинается с чужого ролика, у которого есть цифры.</p>
+<h3>Откуда берём</h3><table data-t="src"></table><p class="n">Таблицы с трендами и блогерами ниже обновляем каждую неделю.</p>
+<h3>Trendsee: какие тренды можно взять</h3>
+<table data-t="ts"></table><p class="n">Это варианты, а не готовый план. Перед работой каждый проходит пять критериев на вкладке «Отбор». Просмотры на 25 декабря 2026 года.</p>
+<h3>Блогеры: какие тренды можно взять</h3>
+<h4>Тренды: юмор, вау-эффект и обучалки</h4><table data-t="tr"></table>
+<h4>Сериалы: новые и продолжения известных</h4><table data-t="se"></table>
+<h4>Сравнение моделей</h4><table data-t="sr"></table>
 </section>
-<section>
-<h2>Telegram</h2>
-<div class="pro"><img src="data:image/png;base64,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" width="72" height="72" alt=""><div>
-<p>@sindikat_ai_ru</p>
-<p><b>Sindikat / 170+ нейросетей</b></p>
-<p class="pre">⚡️Фото, видео, музыка и тексты в нейросетях
-🚀Seedance 2.6, Nano Banana 3, Kling 4.5, Suno
-🧠Здесь промпты, разборы и новинки
-👇Бесплатные генерации: sindikat.ai</p>
-<p>Вопросы: @sindikat_support_bot</p>
-</div></div>
-<h3>Жанры</h3>
-<dl class="gen">
-<div><dt>Промпты</dt><dd>Готовый запрос и объяснение по шагам, как получить такой же результат. <span>(Например: портрет как кадр из старого фильма; как из обычного фото товара сделать рекламное)</span></dd></div>
-<div><dt>Новинки</dt><dd>Что появилось в нейросетях и в Sindikat, коротко и с примером. <span>(Например: Seedance 2.6: что изменилось; новые тренды в каталоге)</span></dd></div>
-<div><dt>Разбор ролика</dt><dd>Показываем, как сделано видео из Instagram, от идеи до результата. <span>(Например: как мы сделали «Сани без тормозов»; реклама кофейни за вечер)</span></dd></div>
-<div><dt>Подборки</dt><dd>Несколько приёмов в одном посте, чтобы сохранить как шпаргалку. <span>(Например: пять слов в промпте, которые меняют свет; семь ракурсов для видео)</span></dd></div>
-<div><dt>Эстафета</dt><dd>Раз в неделю даём тему, подписчики присылают работы, на следующий день показываем лучшие. <span>(Например: вы в другой эпохе; ваш питомец в главной роли)</span></dd></div>
-<div><dt>Конкурсы</dt><dd>Разыгрываем кредиты Sindikat за лучшую работу по заданию. <span>(Например: лучший ролик с питомцем; самое смешное видео с друзьями)</span></dd></div>
-</dl>
-<h3>Контент-план</h3>
-<table><colgroup><col style="width:9%"><col style="width:14%"><col style="width:20%"><col style="width:30%"><col></colgroup>
-<thead><tr><th>День</th><th>Жанр</th><th>Пост</th><th>О чём пост</th><th>Для чего нужен</th></tr></thead><tbody id="tl"></tbody></table>
+<section class="p" id="otbor" role="tabpanel" aria-labelledby="t2">
+<h2>Отбор</h2><p>Сначала выбираем ролики по правилам источника, потом проверяем каждый по пяти критериям. Вау, юмор и польза тоже должны опираться на ролик с цифрами.</p>
+<h3>Правила для Trendsee и блогеров</h3><table data-t="prav"></table><p class="n">Нового автора трендов добавляем в таблицу, если у него русская аудитория и разные темы, а половина роликов за две недели набрала больше 200 тыс. Или если один ролик ушёл далеко и его можно повторить.</p>
+<h3>Пять критериев для любого ролика</h3><table data-t="sel"></table><p class="n">Тема проходит, если выполнены все пять. Если прошло несколько, первой берём ту, что сильнее обогнала обычные ролики автора.</p>
+<h3>Проверка на пяти трендах</h3><table data-t="test"></table><p class="n">Просмотры на 24–25 декабря 2026 года. Цена в кредитах за одну генерацию в Kling 3.0 Turbo, длина как у референса.</p>
+</section>
+<section class="p" id="konveyer" role="tabpanel" aria-labelledby="t3">
+<h2>Конвейер</h2><p>Один и тот же путь для каждого ролика, от чужого референса до нашего вывода.</p>
+<ol class="f" data-f="conv"></ol>
+<h3>Кто, в чём и сколько времени</h3><table data-t="conv"></table><p class="n">Время примерное. После первой недели поправим по факту.</p>
+</section>
+<section class="p" id="oficialnye" role="tabpanel" aria-labelledby="t4">
+<h2>Официальные аккаунты</h2><p><b>Задача:</b> доверие к бренду и показ того, что умеет Sindikat.</p>
+<h3>Какие соцсети берём</h3><table data-t="soc"></table>
+<h3>Рубрики для Instagram, YouTube и TikTok</h3><table data-t="rub"></table><p class="n">Выходит 7 роликов в неделю. На каждые 10 роликов: 7 трендов, 2 сравнения и 1 обучалка. Через две недели отдаём больше места тем рубрикам, которые приводят людей.</p>
+<h3>Рубрики для Telegram</h3><table data-t="tg"></table><p class="n">Выходит 7 постов в неделю. Референсы — посты канала Syntx, просмотры на 25 декабря 2026 года. Эстафету работ пока не берём: референса с цифрами не нашли.</p>
+</section>
+<section class="p" id="ferma" role="tabpanel" aria-labelledby="t5">
+<h2>Ферма из 5 аккаунтов</h2><p><b>Задача:</b> быстро проверять гипотезы и находить то, что даёт просмотры и переходы. Ролики выходят в Instagram, YouTube и TikTok.</p>
+<h3>Гипотезы</h3><table data-t="hyp"></table>
+<h3>Выборка</h3>
+<ul class="l"><li><b>Темп:</b> 2 разных ролика в день на аккаунт.</li><li><b>Срок:</b> 14 дней, это 28 роликов на аккаунт. После этого делаем вывод.</li><li><b>Через 7 дней</b> смотрим промежуточно: чиним явные ошибки, но аккаунт не закрываем.</li></ul>
+<h3>Правила</h3><table data-t="rule"></table><p class="n">Складываем просмотры всех роликов аккаунта за 14 дней на трёх площадках.</p>
+<h3>Воронка</h3><p>Всё, что нужно, чтобы повторить ролик, пишем в описании под ним. Ссылка в шапке профиля ведёт в наш Telegram, а оттуда человек переходит в Sindikat и делает такой же.</p>
+<ol class="f" data-f="fun"></ol>
+<h3>Что пишем в описании</h3><table data-t="fun"></table>
+<ul class="l"><li><b>В Telegram</b> к каждому ролику есть пост: тот же ролик, промпт или шаги и ссылка на Sindikat. Выкладываем его до ролика.</li><li><b>Первая строка</b> сразу говорит, что внутри: «Промпт ниже» или «Как сделать такой же». Остальное Instagram прячет под «ещё».</li><li><b>Длина:</b> до 2200 знаков вместе с промптом, больше Instagram не пропустит.</li><li><b>Не делаем:</b> не просим писать слово в комментариях и не рассылаем ссылки в директ, чтобы не получить бан за автоматизацию.</li></ul>
+<p class="n">Если тренда ещё нет в каталоге Sindikat, его нужно туда добавить до выхода ролика, иначе человек его не найдёт. Сейчас не хватает «Полёта в 2027» и Zhanym.</p>
+<h3>Метки в ссылках</h3>
+<ul class="l"><li><b>Шапка профиля:</b> у каждого аккаунта своя пригласительная ссылка в Telegram. Видно, сколько людей он привёл.</li><li><b>Пост в Telegram:</b> ссылка на Sindikat с меткой аккаунта, из которого ролик. Видно регистрации и генерации. Пример для «Трендов России»:</li></ul>
+<p><code>sindikat.ai/trends?utm_source=telegram&amp;utm_medium=ferma&amp;utm_campaign=trendy2</code></p>
+<h3>Метрики по каждому аккаунту</h3><table data-t="fm"></table><p class="n">Заполняем каждую неделю. Просмотры берём из статистики соцсетей, приход в Telegram из статистики ссылок, остальное из аналитики Sindikat.</p>
+</section>
+<section class="p" id="baza" role="tabpanel" aria-labelledby="t6">
+<h2>База</h2><p>По каждой теме видно, откуда она взялась, почему её взяли и чем всё закончилось.</p>
+<h3>Наши ролики</h3><div class="bar"><button class="bt m" id="badd" disabled>Добавить ролик</button><fieldset class="sw"><legend>Площадка</legend><label><input type="radio" name="net" value="ig" checked>Instagram</label><label><input type="radio" name="net" value="yt">YouTube</label><label><input type="radio" name="net" value="tt">TikTok</label></fieldset></div><p class="n" id="bmsg" role="status" aria-live="polite">Загружаем базу…</p>
+<table id="live" hidden><thead><tr><th>Референс</th><th>Кредиты</th><th>Почему взяли</th><th id="nh">Просмотры в Instagram</th><th>Вывод</th><th></th></tr></thead></table>
+<div id="demo" hidden><table data-t="base"></table></div>
+<h3>Правила ведения</h3>
+<ul class="l"><li>Записываем и отказы, чтобы не проверять одну тему дважды.</li><li>Просмотры референса пишем под его названием в день находки и через сутки: по ним видно, растёт ли он сейчас.</li><li>В «Кредитах» пишем, сколько ушло на создание ролика. Пока не сделали, ставим расчёт.</li><li>Просмотры наших роликов вносим через 1, 3 и 7 дней, отдельно по каждой площадке.</li><li>Базу видят все, кому открыт стенд. Ссылку даём только своим: здесь расходы и регистрации.</li></ul>
+<h3>Метрика</h3><p>У каждого вышедшего ролика через 7 дней заполнены цифры и вывод.</p>
 </section>
 </main>
-<div class="farm" id="farm" role="tabpanel" aria-labelledby="t-farm" hidden>
-<h2>Ферма аккаунтов</h2>
-<p>Пять аккаунтов в формате личных блогов, у каждого свой подход. Смотрим, какой наберёт просмотры и приведёт людей в Sindikat. Ролики выкладываем в Instagram, YouTube и TikTok.</p>
-<h3>Пять аккаунтов</h3>
-<table><colgroup><col style="width:17%"><col style="width:27%"><col style="width:27%"><col><col style="width:10%"></colgroup>
-<thead><tr><th>Аккаунт</th><th>О чём</th><th>Пример</th><th>Воронка</th><th>Роликов в неделю</th></tr></thead><tbody>
-<tr><td data-l="Аккаунт">1. Тренды</td><td data-l="О чём">Повторяем то, что сейчас набирает просмотры, с любыми героями.</td><td data-l="Пример">Малыш в костюме Деда Мороза падает с неба в камеру.</td><td data-l="Воронка">Ролик → «Напиши в комментариях ТРЕНД» → гайд в директ, как сделать такой же → Sindikat</td><td data-l="Роликов в неделю">7</td></tr>
-<tr><td data-l="Аккаунт">2. Тренды</td><td data-l="О чём">То же самое, но берём другие тренды.</td><td data-l="Пример">Кот съел гирлянду и светится.</td><td data-l="Воронка">Ролик → «Шаблон в шапке профиля» → гайд по ссылке → Sindikat</td><td data-l="Роликов в неделю">7</td></tr>
-<tr><td data-l="Аккаунт">3. Сериалы (новые или продолжение известных)</td><td data-l="О чём">Придумываем свой сериал или показываем, что было дальше в известном. Серии короткие, каждая обрывается на интересном месте.</td><td data-l="Пример">Продумать сериал.</td><td data-l="Воронка">Серия → подписка ради продолжения → «Как мы делаем сериал» в шапке профиля → гайд → Sindikat</td><td data-l="Роликов в неделю">7</td></tr>
-<tr><td data-l="Аккаунт">4. Обучалки</td><td data-l="О чём">Показываем, как сделать такое же фото или видео в нейросети.</td><td data-l="Пример">Как поставить себя в кадр из фильма за три шага.</td><td data-l="Воронка">Ролик с короткими шагами → «Напиши в комментариях ГАЙД» → полный гайд в директ → Sindikat</td><td data-l="Роликов в неделю">7</td></tr>
-<tr><td data-l="Аккаунт">5. Юмор</td><td data-l="О чём">Короткие смешные рубрики, которые можно продолжать сколько угодно.</td><td data-l="Пример">Новости из 2077 года с серьёзной ведущей.</td><td data-l="Воронка">Ролик → пересылают друзьям → заходят в профиль → гайд в шапке профиля → Sindikat</td><td data-l="Роликов в неделю">7</td></tr>
-</tbody></table>
-<h3>Идеи на 7 дней</h3>
-<p>Берём готовый тренд и меняем в нём героя. Все примеры из Instagram, вышли с 30 ноября по 21 декабря 2026 года, просмотры на 24 декабря.</p>
-<div class="ideas" id="ideas"></div>
-</div>
 <script>
 {
-const V=[
-['Вау-эффект','Двор превращается в сцену из фильма','Человек выходит вынести мусор, и обычный двор на глазах становится декорацией фантастического фильма.','Первое знакомство с аккаунтом. Показывает, на что способны нейросети, и собирает охват.'],
-['Тренды','«Сани без тормозов»: бабушка и сани','Бабушка на лыжах рулит санями и несётся с горы, а папа лежит впереди и кричит от страха.','Смешной ролик, который пересылают друзьям и семье. Приводит новых людей и ведёт в каталог трендов.'],
-['Обучалка','Три ошибки, из-за которых плывёт лицо','Показываем три частые ошибки, из-за которых лицо в видео искажается, и рядом исправленный вариант каждой.','Решает частую проблему новичков. Такое сохраняют, а нам начинают доверять как экспертам.'],
-['Сравнения','Настоящее видео или нейросеть?','Пять коротких видео подряд: часть снята на камеру, часть сделала нейросеть. Зритель угадывает, ответы в конце.','Вовлекает: люди угадывают и спорят в комментариях, а алгоритм показывает ролик дальше.'],
-['Вау-эффект','Один человек в пяти эпохах','Герой идёт на камеру, и с каждым шагом вокруг новая эпоха: от Древнего Рима до будущего. Лицо не меняется.','Второй ролик на охват. Вызывает желание сделать такой же со своим лицом.'],
-['Польза','Ролик для кофейни за вечер','Берём обычное фото стакана с телефона и превращаем его в готовую рекламу кофейни.','Для тех, у кого своё дело. Показывает, что сервис экономит деньги на съёмке, и ведёт к покупке.'],
-['Обучалка','Как сделать реалистичный кадр','Берём «пластиковый» портрет и по одной детали добавляем в запрос, пока он не станет похож на живое фото.','Учит получать хороший результат с первых попыток. Подводит к тому, чтобы попробовать самому.']];
-const T=[
-['Новинки','Что умеет Sindikat','Показываем, что собрано в одном месте: фото, видео, музыка, тексты и каталог трендов. По одному примеру на каждое.','Знакомит с каналом и сервисом. Этот пост закрепляем.'],
-['Промпты','Портрет как кадр из старого фильма','Берём обычное селфи и делаем из него кинокадр. Даём готовый промпт и объясняем, что в нём можно поменять.','Подписчик копирует промпт и сразу получает результат. Такое сохраняют.'],
-['Разбор ролика','Как мы сделали «Сани без тормозов»','Показываем путь ролика из Instagram: какие фото взяли, что написали, что не вышло с первого раза.','Связывает Telegram с роликами. Видно, что повторить может каждый.'],
-['Новинки','Seedance 2.6: что изменилось','Коротко о новой модели: что она умеет, кому пригодится и пример видео.','Подписчик узнаёт о новинках от нас и сразу идёт пробовать.'],
-['Промпты','Как из обычного фото товара сделать рекламное','Снимаем стакан кофе на телефон, и нейросеть превращает снимок в красивое рекламное фото. Показываем «было» и «стало», даём промпт.','Полезно тем, у кого своё дело: не нужен фотограф. Готовит к ролику про кофейню.'],
-['Подборки','Пять слов в промпте, которые меняют свет','Один и тот же портрет с пятью вариантами света: окно, закат, неон, свеча, пасмурный день. К каждому даём слова для промпта.','Сохраняют как шпаргалку и возвращаются в канал.'],
-['Эстафета','Вы в другой эпохе','Даём тему и промпт, подписчики присылают в комментарии себя в любой эпохе. На следующий день выходят итоги с лучшими работами.','Оживляет комментарии и даёт нам работы пользователей. Повторяем каждую неделю.']];
-const fill=(id,n,rows)=>{document.getElementById(id).innerHTML=rows.map((r,i)=>`<tr><td data-l="День">${i+1} день</td>${r.map((c,k)=>`<td data-l="${n[k]}">${c}</td>`).join('')}</tr>`).join('')};
-fill('vid',['Жанр','Ролик','О чём ролик','Для чего нужен'],V);fill('tl',['Жанр','Пост','О чём пост','Для чего нужен'],T);
-const wide=matchMedia('(min-width:961px)');
-const IG='https://www.instagram.com/reel/';
-const I=[
-['1. Тренды',[
-['Полёт в 2027','Малыш в костюме Деда Мороза падает с неба прямо в камеру и смеётся.','28,9 млн, 16 декабря',IG+'DhCCvWMBvQl/'],
-['Сани без тормозов','Человек летит с горки на санях, машет в камеру и врезается в дерево.','2,9 млн, 30 ноября',IG+'DgYRfVvpfU1/'],
-['Герои старого кино поют мировой хит','Женя Лукашин и Ипполит поют о расставании.','1 млн, 17 декабря',IG+'DhEBkvat3lN/'],
-['Песня в метро','Один поёт на весь вагон, второй рядом не знает, куда деться.','8,9 млн, 6 декабря',IG+'Dgnrtv7tBW4/'],
-['Zhanym','Четверо стоят друг за другом, выглядывают и вместе пританцовывают.','6,5 млн, 16 декабря',IG+'DhAso5uoxD9/'],
-['Танец на снегу','Четверо мужчин по пояс голые танцуют во дворе зимой.','7,5 млн, 16 декабря',IG+'DhAMDn8hROw/'],
-['В 17 лет и в 40 лет','В 17 в мороз без шапки, в 40 за хлебом укутана до глаз.','5,4 млн, 1 декабря',IG+'DgaUu2Nuioj/']]],
-['2. Тренды',[
-['Сердце на замёрзшем стекле','Варежка рисует на снежном окне сердце, в нём появляется малыш и поздравляет.','3,7 млн, 18 декабря',IG+'DhHpr9NBNCC/'],
-['Гринч на работе','Гринч выдаёт заказы и ворчит на людей.','2,1 млн, 20 декабря',IG+'DhLFcf4PM-C/'],
-['Кот съел гирлянду','Кот кусает ёлочную гирлянду и сам начинает светиться.','4,5 млн, 17 декабря',IG+'DhEEq4GCKt8/'],
-['Седая ночь','Взрослый герой ростом с ребёнка танцует на улице среди прохожих.','2,5 млн, 30 ноября',IG+'DgXorn1u5Sa/'],
-['Зимний дрифт','Машина слетает со снежной горы, в конце виден водитель.','2,1 млн, 21 декабря',IG+'DhM9g4TNlYm/'],
-['Танец у праздничного стола','Герой в пальто и шапке танцует у ёлки, гости смотрят.','2,3 млн, 16 декабря',IG+'DhAy1bJh8cz/'],
-['Румпельштильцхен','Один выходит вперёд крадущимся танцем, остальные подхватывают.','1,7 млн, 11 декабря',IG+'DgzbEuIAC1d/']]],
-['3. Сериалы',[['Первая серия',''],['Вторая серия',''],['Третья серия',''],['Четвёртая серия',''],['Пятая серия',''],['Шестая серия',''],['Седьмая серия','']],'Придумать новый сериал или взять известный и продолжить его.'],
-['4. Обучалки',[
-['Кадр из фильма','Как поставить себя в сцену из кино за три шага.'],
-['Живое фото','Как оживить старый снимок бабушки или дедушки.'],
-['Песня про друга','Как сделать песню в подарок за вечер.'],
-['Мультфильм из рисунка','Как превратить рисунок ребёнка в мультик.'],
-['Портрет для резюме','Как из домашнего селфи получить деловое фото.'],
-['Один и тот же герой','Как сделать, чтобы лицо не менялось от ролика к ролику.'],
-['Тренд недели','Как повторить самый популярный ролик с аккаунтов с трендами.']]],
-['5. Юмор',[
-['Новости из 2077 года','«Роботы-пылесосы добились выходного в воскресенье».'],
-['Собеседование','Кощей: «Кем видите себя через сто лет?» — «Собой».'],
-['Родительское собрание','«Змей Горыныч, ваш сын на уроках болтает. Сам с собой, на три голоса».'],
-['Приём у психолога','Дед Мороз: «Обо мне вспоминают раз в год, и то ради подарков».'],
-['Отзывы','Баба-яга читает отзыв на избушку: «Дом хороший, но ночью ушёл».'],
-['Суд','Три поросёнка против Волка. Волк: «Я просто чихнул».'],
-['Звонок в поддержку','Золушка: «Карета стала тыквой. По гарантии поменяете?»'],
-['Репортаж из прошлого','Корреспондент фараону: «Когда сдадите пирамиду?» — «В следующем квартале».'],
-['Вещи жалуются на хозяев','Беговая дорожка: «Я здесь работаю вешалкой».']],'Рубрики, которые можно вести по очереди. Каждую продолжаем, пока она набирает просмотры.',1]];
-document.getElementById('ideas').innerHTML=I.map(([n,d,p,r])=>`<div class="idea"><h4>${n}</h4>${p?`<p>${p}</p>`:""}<dl class="gen${r?" rub":""}">${d.map((x,i)=>`<div>${r?"":`<dt>${i+1} день</dt>`}<dd><b>${x[0]}.</b> ${x[1]}${x[2]?` <span>${x[2]}.</span> <a href="${x[3]}" target="_blank" rel="noopener">Смотреть пример</a>`:""}</dd></div>`).join('')}</dl></div>`).join('');
-const align=()=>{if(document.getElementById("of").hidden)return;for(const sel of ['.gen>div','thead tr','tbody tr']){const [a,b]=[...document.querySelectorAll('section')].map(s=>[...s.querySelectorAll(sel)]);[...a,...b].forEach(e=>e.style.height='');if(!wide.matches)continue;const h=a.map((e,i)=>b[i]?Math.ceil(Math.max(e.getBoundingClientRect().height,b[i].getBoundingClientRect().height)):0);h.forEach((v,i)=>{if(v)a[i].style.height=b[i].style.height=v+'px'})}};
-align();addEventListener('resize',align);document.fonts.ready.then(align);
-const tabs=[...document.querySelectorAll('[role=tab]')];
-const show=(id,focus)=>{tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()});if(id==='of')align()};
-tabs.forEach((t,i)=>{t.onclick=()=>show(t.getAttribute('aria-controls'));t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')show(tabs[1-i].getAttribute('aria-controls'),true)}});
+const R='https://www.instagram.com/reel/',a=(c,t)=>`<a href="${R+c}/" target="_blank" rel="noopener">${t}</a>`,u=n=>`<a href="https://www.instagram.com/${n}/" target="_blank" rel="noopener">@${n}</a>`,g=(n,t)=>`<a href="https://t.me/syntxfamily/${n}" target="_blank" rel="noopener">${t}</a>`,Y='<span class="y">Прошёл</span>',X='<span class="x">Не прошёл</span>';
+const F={
+conv:[['Референс'],['Отбор'],['Сценарий'],['Генерация'],['Публикация'],['Замер'],['Вывод']],
+fun:[['Ролик'],['Описание','что сделать, чтобы повторить'],['Шапка профиля','ссылка на Telegram'],['Telegram','пост к этому ролику'],['Sindikat','найти тренд или вставить промпт'],['Первая генерация']]};
+const T={
+src:[['Источник','Что берём'],
+['Trendsee','Ролики по нашей теме, которые быстро набирают просмотры'],
+['Блогеры','Новые ролики, которые набрали больше обычного']],
+ts:[['Тренд','Суть','Просмотры','Наш вариант'],
+['Снеговик с сюрпризом','Водитель хочет раскатать снеговика, а внутри стальной столб',a('DhMyDpZS-mj','Мир')+', 107,7 млн<br>'+a('DhN0zXdNgsG','Россия')+', 28,3 млн','За рулём Дед Мороз на санях, снеговик потом отряхивается и уходит'],
+['Роли поменялись местами','Люди везут на эскалаторе жареную индейку, а навстречу индейки везут человека в фольге',a('DgN2VD-SMDU','Мир')+', 56,3 млн','Человек несёт домой ёлку, а навстречу ёлки несут человека'],
+['Копия папы','Девушка слышит «ты так похожа на папу», и на секунду в зеркале папа',a('DVD66NpicJR','Мир')+', 33,7 млн<br>'+a('DhDmTIwRpbv','Россия')+', 472 тыс.','Кот смотрит в зеркало и видит льва, щенок видит волка'],
+['Флешбэки на гололёде','Человек поскользнулся и на секунду попал на лестницу в рай',a('DU2m4zxDKs3','Россия')+', 31,3 млн<br>'+a('Dg2ubfIAzVV','Мир')+', 1,1 млн','Скользит пингвин или бабушка с авоськой, ангелы встречают с чаем'],
+['Малыш-босс строит папу','Малыш отчитывает папу за телефон, пока мама несёт сумки',a('Dgzt0ZBSQvD','Мир')+', 30,2 млн','Малыш в деловом костюме проводит папе планёрку на кухне'],
+['Слишком сильный эффект','Человек пробует омоложение и утром просыпается ребёнком',a('DekRjsWCLiA','Мир')+', 28,6 млн','Бабушка намазалась кремом от морщин, а утром на её месте малышка в том же халате'],
+['Переход в 2027','Обещал новую жизнь, а под куранты просто перевернулся на другой бок',a('Dg9-wdaxjCy','Мир')+', 23,2 млн<br>'+a('DhAxHAnN76h','Россия')+', 5,4 млн','Обещания даёт медведь в берлоге: под куранты зевает и спит дальше'],
+['Переход дороги в 2050','Парень идёт через дорогу, превращается в суперкар и улетает',a('DeztrWnhdlh','Мир')+', 8,8 млн','Бабушка с тележкой у перехода превращается в ракету и улетает'],
+['Загадал желание и стал котом','Девушка просит жизнь без работы, с едой и любовью, и становится домашним котом',a('DgIcpGxOws0','Россия')+', 5,5 млн','Уставший Дед Мороз загадывает отдых и становится котом под ёлкой'],
+['Кот-диджей на праздник','Кот в очках двигает лапами под праздничную музыку, будто он за пультом',a('Dfpp2-SvBaw','Мир')+', 5,5 млн','Кот ведёт дискотеку на новогоднем столе, салаты подпрыгивают в такт'],
+['Я в пуховике — голубь','Сел в объёмном пуховике и стал похож на нахохлившегося голубя',a('DhOT_LdMyP4','Мир')+', 1,5 млн<br>'+a('Dgs1fxBAVDR','Россия')+', 550 тыс.','Человек в пуховике садится на лавку и правда становится голубем'],
+['ИИ забрал твою работу','Заходишь в кабинет, а на твоём месте сидит робот и листает телефон',a('DfpnizxgOPd','Россия')+', 1,1 млн<br>'+a('DgVZeHMB6G6','Мир')+', 594 тыс.','Робот на месте Деда Мороза, повара или бабушки у подъезда']],
+tr:[['Автор','Сколько набирает','Лучший ролик'],
+[u('bond_nass'),'Обычно 2–90 тыс.',a('Dga9mqnxID9','Мультик для мастеров')+', 80,9 млн'],
+[u('kova.levaii'),'5 из 13 роликов от 200 тыс.',a('DewloCOCl8x','Мультик про пару')+', 63,5 млн'],
+[u('neyrovector'),'Обычно 2–24 тыс.',a('DfiA_3Xo-Ok','У косметолога')+', 42,3 млн'],
+[u('__begonia__'),'Обычно 15–30 тыс.',a('DhCCvWMBvQl','Полёт в 2027')+', 29,6 млн'],
+[u('izdkzi'),'Обычно 2–60 тыс.',a('De_tQ3uKa1u','Одна попкорнинка')+', 17,7 млн'],
+[u('elena.aistudio'),'6 из 14 роликов от 200 тыс.',a('Dez9-C_Ifhs','Танец Кевина из «Один дома»')+', 12,2 млн'],
+[u('d3vdlycode'),'29 из 47 роликов от 200 тыс.',a('DgO0479ScYp','Утро и будильник')+', 11,3 млн'],
+[u('maksimlebedevml'),'Обычно 10–290 тыс.',a('Dgnrtv7tBW4','Песня в метро')+', 8,9 млн'],
+[u('sedmoy.sloy'),'Обычно 30–400 тыс.',a('DhSRrInN3Z7','Лиса переносит лисят')+', 8,9 млн'],
+[u('neiro.nik'),'Обычно 7–80 тыс.',a('DhAMDn8hROw','Танец на снегу')+', 7,5 млн'],
+[u('svetlanastafeeva.ai'),'Обычно 2–70 тыс.',a('DhUor08AuFW','Лошадь остаётся в 2026')+', 7,4 млн'],
+[u('zarina_mashenova'),'Обычно 3–8 тыс.',a('DhAso5uoxD9','Zhanym')+', 6,6 млн'],
+[u('neiro.katerina'),'Обычно 3–70 тыс.',a('DgaUu2Nuioj','17 и 40 лет')+', 5,4 млн'],
+[u('zhiza.studio.ai'),'12 из 19 роликов от 200 тыс.',a('Dg0H52dRdFz','Верните мне маму, серия 1')+', 4,5 млн'],
+[u('mira_lli'),'Обычно 12–40 тыс.',a('DhEEq4GCKt8','Кот съел гирлянду')+', 4,5 млн'],
+[u('neyrocirk'),'39 из 45 последних роликов от 200 тыс.',a('DgH0EUIhrpd','Бабушка и ценники на сыр')+', 4,3 млн'],
+[u('aliya_nazarqulova_'),'Обычно 0,3–2 тыс.',a('DgYRfVvpfU1','Сани')+', 2,9 млн'],
+[u('ai.peshkova'),'Обычно 2–15 тыс.',a('De1EJDfsFCu','Волан-де-Морт в реалити-шоу')+', 2,9 млн'],
+[u('katrinkashi_ai'),'Обычно 4–130 тыс.',a('DhJiqj-g4Jc','Снеговик и наглый водитель')+', 2,8 млн'],
+[u('ernur_dev'),'Обычно 5–540 тыс.',a('Df_soNtTwPw','Обработка фото одной командой')+', 2,8 млн'],
+[u('gulnar_kh.nepesova'),'Обычно 1–3 тыс.',a('DhCfIIlC14E','Как повторить новогоднее видео')+', 2,7 млн'],
+[u('karina_myrzalova'),'Обычно 1–7 тыс.',a('DgXorn1u5Sa','Седая ночь')+', 2,6 млн'],
+[u('boginya_ev_neiro'),'Обычно 3–12 тыс.',a('DhM9g4TNlYm','Зимний дрифт')+', 2,1 млн'],
+[u('axelmiller_dsgn'),'Обычно 2–5 тыс.',a('DhIGy6looQt','Опрос на улице')+', 2,1 млн'],
+[u('rmb_ks'),'Обычно 3–66 тыс.',a('DhTHRNUxRZu','Как заменить персонажа в видео')+', 2 млн'],
+[u('neuralika'),'2 из 2 роликов от 200 тыс.',a('Dg4cusUPuPY','Как сделать такой мульт')+', 1,8 млн'],
+[u('moscow_cossack_choir'),'Обычно 9–24 тыс.',a('DgzbEuIAC1d','Румпельштильцхен')+', 1,7 млн'],
+[u('unnamed13.ai'),'Обычно 2–160 тыс.',a('DhEBkvat3lN','Герои старого кино')+', 1 млн'],
+[u('khsnv116'),'Обычно 70–500 тыс.',a('DgCn7h5BMRP','Как делать анимации')+', 825 тыс.'],
+[u('neiroshapito'),'Обычно 2–80 тыс.',a('DhSo4BgNBXH','Сладкие мандарины')+', 546 тыс.']],
+se:[['Автор','Сколько набирает','Лучшая серия'],
+[u('komarrova_ai'),'12 из 12 роликов от 200 тыс.',a('Dg-tJ5Ho5My','Мама Тани, серия 1')+', 27,7 млн'],
+[u('ksennen'),'20 из 20 роликов от 200 тыс.',a('DhLvPkRNWnT','Лихая, серия 1')+', 14,3 млн'],
+[u('ionina.storylab'),'10 из 10 роликов от 200 тыс.',a('Dgk5jUytANa','Чужой сын, серия 1')+', 12,1 млн'],
+[u('vika.neyro'),'Обычно 60–350 тыс.',a('DhFRxrbNcBB','Не по карману')+', 10,1 млн'],
+[u('ugol3d'),'4 из 4 роликов от 200 тыс.',a('DhK-f-EhdGS','Нас не ждали, серия 1')+', 9,1 млн'],
+[u('iman.mult.ai'),'7 из 7 роликов от 200 тыс.',a('DeYmGL9Ncpq','Цена чести, серия 4')+', 8,3 млн'],
+[u('ulianna_go'),'12 из 12 роликов от 200 тыс.',a('DgxVtHevc71','1000 дней Жар-Птицы, серия 1')+', 8,1 млн'],
+[u('jenny_smirnova'),'13 из 13 роликов от 200 тыс.',a('DgsHj4vqm20','Один дома, 34 года спустя, серия 1')+', 7,8 млн'],
+[u('ai.maly_ru'),'8 из 13 роликов от 200 тыс.',a('DhR0G2QguAn','Миллиардер под прикрытием, серия 1')+', 6,4 млн'],
+[u('netakaya.zhizn'),'7 из 11 роликов от 200 тыс.',a('DeE2qdZs19i','Выше облаков, серия 1')+', 6,1 млн'],
+[u('ionin.story'),'4 из 4 роликов от 200 тыс.',a('DhNhG-JNYKH','Красная нить, серия 3')+', 5,9 млн'],
+[u('pinkstoryai'),'13 из 14 роликов от 200 тыс.',a('Dg2GTLZTwhh','Пустышка, серия 1')+', 5,8 млн'],
+[u('zoenoir.ai'),'Обычно 30–380 тыс.',a('DhLO1OPoczU','Травмы детей 90-х, серия 2')+', 4,6 млн'],
+[u('dafo4kaaa'),'15 из 15 роликов от 200 тыс.',a('Dg714XcgUDW','НЕудобная, серия 1')+', 4,5 млн'],
+[u('neiromult.margo'),'6 из 10 роликов от 200 тыс.',a('DgxRBuRt3BC','Каждый за себя, серия 1')+', 4,3 млн'],
+[u('aicreator_barabulka'),'15 из 28 роликов от 200 тыс.',a('DhNk5Y8BvK3','Невеста фараона')+', 3,8 млн'],
+[u('xenia_creator'),'11 из 12 роликов от 200 тыс.',a('DgzX9hQIkUR','Мамочка, не плачь, серия 8')+', 3,5 млн'],
+[u('aimishka0'),'Обычно 17–100 тыс.',a('DhLXi4HAh9A','Любимый ребёнок, серия 2')+', 3,4 млн'],
+[u('denisova.ai'),'2 из 2 роликов от 200 тыс.',a('DgoBln1qji9','Отчаянные домохозяйки, серия 1')+', 2,9 млн'],
+[u('anastasia_ostrov_ai'),'13 из 20 роликов от 200 тыс.',a('DhLFcf4PM-C','Гринч, серия 3')+', 2,2 млн'],
+[u('rodix.ai'),'5 из 5 роликов от 200 тыс.',a('Dg_BdAhSJmW','Вне зоны доступа, серия 1')+', 1,7 млн'],
+[u('evoria.studio'),'Обычно 20–460 тыс.',a('DhI0IAZIzLW','Не женское дело, серия 1')+', 1,6 млн'],
+[u('rodinam.ai'),'Обычно 10–500 тыс.',a('Dg-Tm4zIIw8','Закрытая школа. Возвращение')+', 1,3 млн'],
+[u('yu.ai.creator'),'7 из 11 роликов от 200 тыс.',a('Dg71t54OIr9','Не та дверь, серия 2')+', 1,1 млн'],
+[u('b0gdanova.ai'),'10 из 13 роликов от 200 тыс.',a('Dg9w9e2RcFo','Закрытая школа. Наследие, серия 5')+', 680 тыс.']],
+sr:[['Автор','Сколько набирает','Лучшее сравнение'],
+[u('re4ee'),'Обычно 6–50 тыс.',a('DPjXDJIjLXN','Sora 2, Veo 3 и Kling 2.5')+', 1,9 млн'],
+[u('cameratricks_'),'Обычно 70 тыс. – 1 млн',a('Dgda930M6S9','Seedance и Magi 2: один кадр и цена')+', 719 тыс.'],
+[u('evolving.studio'),'Обычно 1–8 тыс.',a('DQO93Z7DH26','Восемь моделей на одном экране')+', 558 тыс.'],
+[u('neuro_ver'),'Обычно 10–100 тыс.',a('DgQbQXSILVW','Magi 2 и Seedance 2.5 по одной 3D-сцене')+', 527 тыс.'],
+[u('filippova_ai'),'Обычно 1–130 тыс.',a('DgHoF98o1UH','Seedance 2.5 и Wan 3.0: снежный шар')+', 156 тыс.'],
+[u('shethinksai'),'Обычно 5–20 тыс.',a('Dg72IagOj7-','HappyWan, Seedance 2.5 и Kling 4.0')+', 101 тыс.'],
+[u('agentika_me'),'Обычно 0,2–5 тыс.',a('DfFYw-0gEng','Seedance 2.5, Kling 4.0 и Wan 3.0: цена в рублях')+', 92 тыс.'],
+[u('neiromargoboss'),'Обычно 4–100 тыс.',a('DfTMA9lsavP','Seedance 2.5 и Wan 3.0: один промпт')+', 74 тыс.'],
+[u('tudormorari.ai'),'Обычно 90 тыс. – 2 млн',a('DfMvf-RCC0_','Фото: GPT Image 2.5, Seedream 5.0 Pro и Nano Banana Pro')+', карусель, 1,4 тыс. лайков']],
+prav:[['Правило','Trendsee','Блогеры'],
+['Где смотрим','Раздел «Тренды», сначала новые. Там больше 2500 трендов: суть, просмотры и первые ролики','Reels в Instagram у авторов из наших таблиц, ролики за последние две недели'],
+['Что ищем','Тренд уже набрал за рубежом, а в России его только начинают повторять. Или он вырос в России и растёт дальше','Ролик набрал намного больше, чем обычно у этого автора'],
+['Что оставляем','То, что легко повторить в нейросети: одна короткая сцена, один-два героя и понятный трюк','Ролик, где можно заменить героя и сохранить приём. Хватит одного залетевшего ролика'],
+['Что не берём','Ролики, где много сцен или всё держится на живой игре актёров','Ролики, которые держатся только на самом авторе: его известности, внешности или личной истории'],
+['Что меняем','Героя, место и шутку. Сам приём оставляем','Героя, место и шутку. В сериалах придумываем своих героев и сюжет']],
+sel:[['Критерий','Проходит, если','Как проверяем'],
+['Ролик залетел','Хватит одного автора. Если повторили и другие, это плюс, но не условие','Смотрим просмотры и сравниваем с обычными роликами автора'],
+['Подходит нам','Ролик можно переделать в нейросети. Исходник может быть и живой съёмкой','Отвечаем одной фразой, что меняем'],
+['Можно сделать в Sindikat','Есть шаблон или подходящая модель','Каталог трендов и моделей'],
+['Скорость роста','200 тыс. просмотров за первые сутки или 1 млн за 14 дней. Для пользы и обучалок: в 5 раз больше обычного у автора','Просмотры в день находки и через сутки'],
+['Цена','До 300 кредитов. До 420, если набрал 200 тыс. за первые сутки','Расчёт цены в Sindikat до запуска']],
+test:[['Тренд','Просмотры','Цена','Итог','Почему'],
+[a('DhCCvWMBvQl','Полёт в 2027'),'29,6 млн за 9 дней, за последние сутки +0,7 млн','134 в 720p, 168 в 1080p',Y,'Растёт до сих пор, его повторяют и другие авторы'],
+[a('DhAso5uoxD9','Zhanym'),'6,6 млн за 9 дней','175 в 720p, 218 в 1080p',Y,'Повторили три автора, цена подходит'],
+[a('DhEEq4GCKt8','Кот съел гирлянду'),'4,5 млн за 7 дней','134 в 720p, 168 в 1080p',Y,'Повторов не нашли, но ролик залетел, а героем может быть любой питомец'],
+[a('DhM9g4TNlYm','Зимний дрифт'),'2,1 млн за 4 дня','201 в 720p, 251 в 1080p',Y,'Делаем через модель: готовый шаблон стоит 412'],
+[a('DgzbEuIAC1d','Румпельштильцхен'),'1,7 млн за 13 дней','201 в 720p, 251 в 1080p',Y,'Успел набрать 1 млн за 14 дней. Берём последним: он слабее остальных']],
+conv:[['Шаг','Что делаем','Кто','В чём','Время'],
+['Референс','Смотрим новые ролики, сохраняем ссылки и цифры','SMM','Trendsee, Instagram','30 минут в день'],
+['Отбор','Проверяем пять критериев, выбираем темы на день','Claude считает, SMM решает','«База»','10 минут в день'],
+['Сценарий','Придумываем нашу версию, пишем запрос и подпись','Claude пишет, SMM правит','Claude','10 минут на ролик'],
+['Генерация','Считаем цену, запускаем, проверяем результат','SMM','Sindikat','15–20 минут на ролик'],
+['Публикация','Выкладываем на три площадки, в описании пишем промпт или шаги. Пост к ролику ставим в Telegram','SMM','Instagram, YouTube, TikTok, Telegram','10 минут на ролик'],
+['Замер','Вносим просмотры через 1, 3 и 7 дней','SMM собирает, Claude вносит','Статистика соцсетей, «База»','5 минут на ролик'],
+['Вывод','Решаем: повторить, изменить или бросить','SMM и команда Sindikat','«База»','30 минут в неделю']],
+base:[['Референс','Кредиты','Почему взяли','Вывод'],
+[a('DhCCvWMBvQl','Полёт в 2027')+'<br>29,6 млн просмотров','134','Повторяют многие, растёт до сих пор','—'],
+[a('DhAso5uoxD9','Zhanym')+'<br>6,6 млн просмотров','175','Три автора повторили, цена подходит','—'],
+[a('DhEEq4GCKt8','Кот съел гирлянду')+'<br>4,5 млн просмотров','134','Залетел у одного автора, героя легко заменить','—']],
+soc:[['Соцсеть','Зачем'],
+['Instagram','Основная площадка. Здесь живут тренды и наша аудитория, здесь видно, что умеет сервис'],
+['Telegram','Держим тех, кто уже пришёл: запросы, новинки, конкурсы. Ссылка открывается сразу'],
+['YouTube Shorts','Те же ролики. Их находят через поиск и спустя месяцы'],
+['TikTok','Те же ролики, дополнительный охват почти без затрат']],
+rub:[['Рубрика','Референс','Какую задачу решает','Доля'],
+['Тренды, юмор и вау',a('DhAso5uoxD9','Zhanym')+', 6,6 млн<br>'+a('DhJiqj-g4Jc','Снеговик и наглый водитель')+', 2,8 млн<br>'+a('DhHpr9NBNCC','Сердце на стекле')+', 3,7 млн при обычных 15–30 тыс.','Новые люди видят бренд и возможности моделей, пересылают ролик друзьям','70%'],
+['Сравнения',a('DQO93Z7DH26','Восемь моделей на одном экране')+', 558 тыс. при обычных 1–8 тыс.','Доверие: у нас все модели рядом','20%'],
+['Обучалка',a('Dft4hR2SQdP','Чтобы лицо не плыло: три правила')+', 53 тыс. при обычных 2–12 тыс.','Учим генерировать: удержать лицо, оживить фото, заменить героя. Человек сразу пробует сам','10%']],
+tg:[['Рубрика','Референс','Какую задачу решает','Доля'],
+['Промпты',g(6561,'Кадр в движении')+', 13,3 тыс.','Готовый запрос сразу пробуют в Sindikat','30%'],
+['Подборки',g(6567,'9 ракурсов для ралли')+', 13,2 тыс.','Пост сохраняют и возвращаются','30%'],
+['Разбор ролика',g(6576,'Шоурил в нейросетях')+', 13,2 тыс.','Показывает путь от идеи до результата','15%'],
+['Новинки',g(6581,'50 нейросетей в чате')+', 8,2 тыс.','Видно, что сервис обновляется','15%'],
+['Конкурсы',g(6578,'Победители конкурса')+', 10,3 тыс.','Подписчики сами делают генерации','10%']],
+hyp:[['Аккаунт','Что проверяем','Чем отличается','Два ролика в день'],
+['1. Тренды США','Тренд залетел в США. Проверяем, сработает ли он у нас','На российском рынке этого тренда ещё нет','Два свежих тренда из США'],
+['2. Тренды России','Тренд уже собирает просмотры в России. Проверяем, сколько наберёт наша версия','На российском рынке этот тренд уже есть','Два тренда, которые сейчас растут в России'],
+['3. Сериалы','Ради продолжения подписываются и возвращаются. Референс: '+a('DhLFcf4PM-C','Гринч, серия 3')+', 2,1 млн','Один герой и общий сюжет','Новая серия + короткая сцена с героем'],
+['4. Жизнь в России','Узнаваемую бытовую ситуацию пересылают друзьям. Референс: '+u('neyrocirk')+', 39 из 45 последних роликов от 200 тыс.','Короткие сценки из жизни с неожиданным концом','Две сценки из разных рубрик'],
+['5. Герои в телешоу','Знакомый герой в знакомой телесцене: смешно сразу, и ролик пересылают. Референс: '+a('De1EJDfsFCu','Волан-де-Морт в реалити-шоу')+', 2,9 млн','Герои фильмов и мультиков попадают в известные моменты российского ТВ','Две сцены из разных передач']],
+rule:[['Решение','Просмотры за 14 дней','Что делаем'],
+['Масштабируем','Больше 1 млн','Делаем больше таких роликов, лучшие переносим в официальные аккаунты'],
+['Меняем подход','От 500 тыс. до 1 млн','Продолжаем вести ещё 14 дней: что набирало, оставляем, остальное меняем'],
+['Закрываем','Меньше 500 тыс.','Останавливаем аккаунт и делаем больше роликов для лучшего']],
+fun:[['Аккаунт','Что расписываем','Пример описания'],
+['1. Тренды США','Как найти этот тренд в Sindikat','«Хочешь такой же? Открой ссылку в шапке профиля. Там наш Telegram, в нём ссылка на этот тренд»'],
+['2. Тренды России','Как найти этот тренд в Sindikat','«Это тренд «Зимний дрифт». Открой ссылку в шапке профиля, в Telegram перейди к тренду и загрузи своё фото»'],
+['3. Сериалы','Как сделать такой же сериал по шагам','«Как сделать такой сериал: 1. Создай героя. 2. Сделай с ним кадр для каждой сцены. 3. Оживи кадры и собери серию. Где это сделать: ссылка в шапке профиля, в нашем Telegram»'],
+['4. Жизнь в России','Сценарий, промпт и как заменить героя','«Промпт ниже. Впиши вместо бабушки своего героя. Где запустить: ссылка в шапке профиля, в нашем Telegram»'],
+['5. Герои в телешоу','Сценарий, промпт и как заменить героя','«Промпт ниже. Поставь вместо Шрека любого героя. Где запустить: ссылка в шапке профиля, в нашем Telegram»']],
+fm:[['Аккаунт','Просмотры','Пришли в Telegram','Регистрации','Первая генерация','Метка'],
+...['trendy1','trendy2','serialy','zhizn','tv'].map((m,i)=>[['1. Тренды США','2. Тренды России','3. Сериалы','4. Жизнь в России','5. Герои в телешоу'][i],'—','—','—','—',`<code>${m}</code>`])]};
+document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=F[e.dataset.f].map(([b,s])=>`<li><b>${b}</b>${s||''}</li>`).join(''));
+document.querySelectorAll('[data-t]').forEach(e=>{const [h,...r]=T[e.dataset.t];e.innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join('')}</tr>`).join('')}</tbody>`});
+const B=[...document.querySelectorAll('[role=tab]')];
+const show=(id,f)=>B.forEach(b=>{const o=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!o;if(o&&f)b.focus()});
+B.forEach((b,i)=>{b.onclick=()=>{show(b.getAttribute('aria-controls'));try{history.replaceState(null,'','#'+b.getAttribute('aria-controls'))}catch(e){}};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(B[(i+d+B.length)%B.length].getAttribute('aria-controls'),true)}});
+const s=location.hash.slice(1);show(B.some(b=>b.getAttribute('aria-controls')===s)?s:'istochniki');
+
+// Живая база: строка = документ base/<id>, каждая ячейка сохраняется сама
+const $=i=>document.getElementById(i),COL=[['name','Референс','Название ролика'],['nums','Кредиты','Сколько стоил ролик'],['why','Почему взяли','Или почему отказали'],['result','Вывод','Повторяем, меняем или бросаем']],
+NET=[['ig','Instagram'],['yt','YouTube'],['tt','TikTok']];
+const ROWS=new Map();let db=null,want='',ready=false;
+const note=(t,e)=>{$('bmsg').textContent=t;$('bmsg').style.color=e?'#a31515':''};
+const grow=e=>{e.style.height='auto';if(e.scrollHeight)e.style.height=e.scrollHeight+2+'px'};
+const growAll=()=>ROWS.forEach(r=>Object.values(r.f).forEach(e=>e.tagName==='TEXTAREA'&&grow(e)));
+const href=r=>{const v=r.f.link.value.trim(),ok=/^https:\/\//.test(v);r.go.hidden=!ok;if(ok)r.go.href=v;else r.go.removeAttribute('href')};
+const save=async r=>{clearTimeout(r.t);if(r.busy||!r.dirty.size||r.gone)return;const p={},k=[...r.dirty];k.forEach(x=>p[x]=r.f[x].value.trim());r.dirty.clear();r.busy=true;note('Сохраняем…');let ok=true;
+try{await db.doc('base/'+r.id).update(p);note('Сохранено')}catch(e){ok=false;if(!r.gone){k.forEach(x=>r.dirty.add(x));note('Не сохранилось. Проверьте интернет и допишите что-нибудь в ячейку ещё раз. Если не помогает, у вас доступ только на просмотр.',1)}}
+r.busy=false;if(ok&&r.dirty.size)save(r)};
+const field=(r,k,label,ph,one)=>{const e=document.createElement(one?'input':'textarea');if(one)e.type='url';else e.rows=1;if(one==='text')e.type='text';e.id='b_'+k+'_'+r.id;e.placeholder=ph;e.setAttribute('aria-label',label);
+e.oninput=()=>{if(!one)grow(e);if(k==='link')href(r);if(k.endsWith('_url'))netLink(r,k.slice(0,2));r.dirty.add(k);clearTimeout(r.t);r.t=setTimeout(()=>save(r),800)};e.onblur=()=>save(r);r.f[k]=e;return e};
+const netLink=(r,n)=>{const v=r.f[n+'_url'].value.trim(),a=r.open[n],ok=/^https:\/\//.test(v);a.hidden=!ok;if(ok)a.href=v;else a.removeAttribute('href')};
+const nets=r=>{const td=r.nt=document.createElement('td');r.open={};
+NET.forEach(([n,name])=>{const b=document.createElement('div'),v=document.createElement('div'),a=r.open[n]=document.createElement('a');b.className='net '+n;a.textContent='Открыть наш ролик';a.target='_blank';a.rel='noopener';a.hidden=true;v.className='vs';
+[['1','1 день'],['3','3 дня'],['7','7 дней']].forEach(([d,t])=>{const l=document.createElement('label'),s=document.createElement('span');s.textContent=t;l.append(s,field(r,n+'_'+d,name+', просмотры через '+t,'—','text'));v.append(l)});
+b.append(field(r,n+'_url',name+', ссылка на наш ролик','Ссылка на наш ролик',true),a,v);td.append(b)});return td};
+let net='ig';try{net=localStorage.getItem('net')||'ig'}catch(e){}
+const pickNet=n=>{const x=NET.find(z=>z[0]===n)||NET[0];net=x[0];$('live').dataset.net=net;$('nh').textContent='Просмотры в '+x[1];ROWS.forEach(r=>r.nt.dataset.l=$('nh').textContent);document.querySelectorAll('[name=net]').forEach(e=>e.checked=e.value===net);try{localStorage.setItem('net',net)}catch(e){}};
+document.querySelectorAll('[name=net]').forEach(e=>e.onchange=()=>pickNet(e.value));
+const make=(id,c)=>{const r={id,c,f:{},dirty:new Set(),busy:false},body=r.tr=document.createElement('tbody'),tr=document.createElement('tr');
+COL.forEach(([k,l,ph],i)=>{const td=document.createElement('td');td.dataset.l=l;td.append(field(r,k,l,ph));
+if(!i){const vw=document.createElement('label'),vs=document.createElement('span');vw.className='vw';vs.textContent='Просмотры';vw.append(vs,field(r,'views','Просмотры референса','Сколько набрал','text'));td.append(vw,field(r,'link','Ссылка на референс','Ссылка https://',true));const a=r.go=document.createElement('a');a.textContent='Открыть ролик';a.target='_blank';a.rel='noopener';a.hidden=true;td.append(a)}tr.append(td);if(k==='why')tr.append(nets(r))});
+const td=document.createElement('td'),b=document.createElement('button');td.dataset.l='';b.className='bt';b.textContent='Удалить';let sure=0;
+b.onclick=async()=>{if(!sure){sure=1;b.textContent='Точно?';setTimeout(()=>{sure=0;b.textContent='Удалить'},4000);return}r.gone=true;clearTimeout(r.t);try{await db.doc('base/'+id).delete();note('Удалено')}catch(e){r.gone=false;note('Не удалилось. Возможно, у вас доступ только на просмотр.',1)}};
+td.append(b);tr.append(td);body.append(tr);return r};
+const paint=docs=>{const seen=new Set();docs.forEach(d=>{const v=d.data();seen.add(d.id);let r=ROWS.get(d.id);
+if(!r){r=make(d.id,+v.created||0);ROWS.set(d.id,r);const next=[...ROWS.values()].filter(x=>x!==r&&x.c<r.c&&x.tr.isConnected).sort((a,b)=>b.c-a.c)[0];$('live').insertBefore(r.tr,next?next.tr:null)}
+if(!r.busy)Object.entries(r.f).forEach(([k,e])=>{const n=String(v[k]??'');if(!r.dirty.has(k)&&e!==document.activeElement&&e.value!==n){e.value=n}});href(r);NET.forEach(n=>netLink(r,n[0]))});
+ROWS.forEach((r,id)=>{if(!seen.has(id)){r.gone=true;clearTimeout(r.t);r.tr.remove();ROWS.delete(id)}});pickNet(net);growAll();
+if(want&&ROWS.has(want)){ROWS.get(want).f.name.focus();want=''}$('live').hidden=!ROWS.size};
+$('badd').onclick=async()=>{const b=$('badd');b.disabled=true;const d=db.collection('base').doc();want=d.id;try{await d.set({name:'',views:'',link:'',nums:'',why:'',result:'',created:Date.now()});note('Строка добавлена. Пишите прямо в ячейках, всё сохранится само.')}catch(e){want='';note('Строка не добавилась. Возможно, у вас доступ только на просмотр.',1)}b.disabled=false};
+$('t6').addEventListener('click',growAll);addEventListener('resize',growAll);addEventListener('pagehide',()=>ROWS.forEach(save));document.fonts?.ready.then(growAll);
+const demo=()=>{if(ready)return;$('demo').hidden=false;note('Писать в таблицу можно, когда стенд открыт по ссылке в Claude и выполнен вход. Здесь показан пример.')};
+const wait=setTimeout(demo,10000);
+(async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
+if(!db){clearTimeout(wait);demo();return}
+db.collection('base').orderBy('created','desc').limit(1000).onSnapshot(s=>{if(!s.metadata.fromCache&&!ready){ready=true;clearTimeout(wait);$('demo').hidden=true;$('badd').disabled=false;note(s.docs.length?'Пишите прямо в ячейках, всё сохраняется само.':'Пока пусто. Добавьте первый ролик.')}if(ready||s.docs.length)paint(s.docs)},()=>{clearTimeout(wait);$('badd').disabled=true;note('Связь с базой пропала. Обновите страницу.',1)})})();
 }
 </script>
 </body>
